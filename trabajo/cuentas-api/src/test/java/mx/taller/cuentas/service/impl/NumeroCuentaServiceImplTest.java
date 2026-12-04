@@ -16,7 +16,7 @@ public class NumeroCuentaServiceImplTest {
 
 
     @BeforeEach
-    void setUp() {
+    void preparar() {
         service = new NumeroCuentaServiceImpl();
     }
 
