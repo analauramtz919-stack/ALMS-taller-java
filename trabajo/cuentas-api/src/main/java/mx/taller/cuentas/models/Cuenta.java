@@ -30,7 +30,7 @@ public class Cuenta {
         if (saldoInicial.compareTo(BigDecimal.ZERO) < 0) {
             throw new MontoInvalidoException("El saldo inicial no puede ser negativo");
         }
-        
+
         this.id = null;
         this.numero = numero;
         this.titular = titular;
@@ -54,6 +54,9 @@ public class Cuenta {
     public BigDecimal getSaldo() {
         return saldo;
     }
+
+
+    
 
 
 }

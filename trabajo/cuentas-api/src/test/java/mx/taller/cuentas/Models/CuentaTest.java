@@ -61,4 +61,11 @@ public class CuentaTest {
         assertThrows(MontoInvalidoException.class,
             () -> new Cuenta("1000000000", "Ana López", new BigDecimal("-0.01")));
     }
+
+     @Test
+    @DisplayName("Ciclo 4: Abonar 50.00 aumenta el saldo a 150.00.")
+    void abonarAumentaSaldo() {
+        cuenta.abonar(new BigDecimal("50.00"));
+        assertEquals(0, cuenta.getSaldo().compareTo(new BigDecimal("150.00")));
+    }
 }
