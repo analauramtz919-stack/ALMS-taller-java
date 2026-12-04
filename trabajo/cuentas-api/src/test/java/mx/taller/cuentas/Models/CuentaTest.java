@@ -11,6 +11,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import mx.taller.cuentas.exception.DatoInvalidoException;
+import mx.taller.cuentas.exception.MontoInvalidoException;
 import mx.taller.cuentas.exception.SaldoInsuficienteException;
 import mx.taller.cuentas.models.Cuenta;
 
@@ -51,12 +52,13 @@ public class CuentaTest {
     );
 
 
-    @Test 
-    @DisplayName("Ciclo 3: Saldo inicial negativo es inválido.")
+    
+}
+ 
+ @Test
+@DisplayName("Ciclo 3: Saldo inicial negativo es inválido.")
     void saldoInicialNegativoLanzaMontoInvalidoException() {
         assertThrows(MontoInvalidoException.class,
             () -> new Cuenta("1000000000", "Ana López", new BigDecimal("-0.01")));
     }
-}
-
 }
