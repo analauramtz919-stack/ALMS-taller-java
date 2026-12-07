@@ -1,5 +1,4 @@
 package mx.taller.hola;
-//import org.apache.commons.lang3.StringUtils;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -22,8 +21,8 @@ class SaludoTest {
         assertEquals("Hola, María López. Bienvenida al taller.", saludo.saludar("María López"));
     }
 
-    @Test 
-    void salidarNormaizaElNombre() {
-        assertEquals("Hola, Ana. Bienvenida al taller.", saludo.saludar("  Ana  "));
+    @Test
+    void saludarNormalizaElNombre() {
+        assertEquals("Hola, Ana. Bienvenida al taller.", saludo.saludar("  ana "));
     }
 }

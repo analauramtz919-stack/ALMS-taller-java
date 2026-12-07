@@ -40,7 +40,8 @@
             <artifactId>junit-jupiter</artifactId>
             <scope>test</scope>
         </dependency>
-        <!-- Paso 6 de la práctica de Maven: aquí agregas tu primera dependencia -->
+        <!-- Paso 6 de la práctica de Maven: tu primera dependencia. Lleva <version> y no lleva <scope>
+             porque la usa el código de Saludo, no solo las pruebas -->
         <dependency>
             <groupId>org.apache.commons</groupId>
             <artifactId>commons-lang3</artifactId>

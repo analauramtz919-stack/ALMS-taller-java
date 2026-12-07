@@ -15,10 +15,10 @@ public class Saludo {
      *
      * <p>Ejemplo: {@code saludar("Ana")} devuelve {@code "Hola, Ana. Bienvenida al taller."}
      *
-     * @param nombre nombre de la persona, tal como se recibe
+     * @param nombre nombre de la persona; se le quitan los espacios de los extremos y se pone en mayúscula la primera letra
      * @return el saludo con el nombre
      */
     public String saludar(String nombre) {
-        return "Hola, " + StringUtils.trim(nombre) + ". Bienvenida al taller.";
+        return "Hola, " + StringUtils.capitalize(nombre.strip()) + ". Bienvenida al taller.";
     }
 }

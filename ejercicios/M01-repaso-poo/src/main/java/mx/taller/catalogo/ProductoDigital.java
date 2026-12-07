@@ -36,7 +36,6 @@ public class ProductoDigital extends Producto {
      */
     @Override
     public BigDecimal precioFinal() {
-        //throw new UnsupportedOperationException("Por implementar en la demo");
-        return this.getPrecioBase();
+        return getPrecioBase();
     }
 }

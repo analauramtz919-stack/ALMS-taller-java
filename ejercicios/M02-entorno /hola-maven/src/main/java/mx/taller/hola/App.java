@@ -7,7 +7,7 @@ package mx.taller.hola;
  * <pre>
  * java -cp target/hola-maven-1.0.0.jar mx.taller.hola.App Ana
  * </pre>
- * Si no se pasa ningún nombre, saluda a {@code "mundo"}.
+ * Si no se pasa ningún nombre, saluda a {@code "mundo"} (que el saludo muestra como "Mundo").
  */
 public class App {
 
@@ -16,4 +16,3 @@ public class App {
         System.out.println(new Saludo().saludar(nombre));
     }
 }
- 

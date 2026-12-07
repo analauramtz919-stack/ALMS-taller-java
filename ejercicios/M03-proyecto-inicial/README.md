@@ -40,7 +40,7 @@ Este módulo no trae archivos para copiar: el proyecto lo genera Spring Initiali
    |---|---|
    | Project | **Maven** |
    | Language | **Java** |
-   | Spring Boot | **4.1.2** |
+   | Spring Boot | **4.1.2** | -- 4.2.0
    | Group | `mx.taller` |
    | Artifact | `cuentas-api` |
    | Name | `cuentas-api` |

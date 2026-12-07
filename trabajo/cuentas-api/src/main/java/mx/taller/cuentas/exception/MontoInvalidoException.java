@@ -1,7 +1,7 @@
 package mx.taller.cuentas.exception;
 
+public class MontoInvalidoException extends DatoInvalidoException {
 
-public class MontoInvalidoException extends RuntimeException {
     public MontoInvalidoException(String mensaje) {
         super(mensaje);
     }

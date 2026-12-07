@@ -49,7 +49,6 @@ public class ProductoFisico extends Producto implements Enviable {
      */
     @Override
     public BigDecimal costoEnvio() {
-        //throw new UnsupportedOperationException("Por implementar en la demo");
         return COSTO_BASE_ENVIO.add(COSTO_POR_KG.multiply(pesoKg));
     }
 
@@ -58,7 +57,7 @@ public class ProductoFisico extends Producto implements Enviable {
      */
     @Override
     public BigDecimal precioFinal() {
-        //throw new UnsupportedOperationException("Por implementar en la demo");
-        return this.getPrecioBase().add(costoEnvio());
+        // precioBase es private en Producto: la subclase lo lee con su getter
+        return getPrecioBase().add(costoEnvio());
     }
 }

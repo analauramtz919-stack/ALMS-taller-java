@@ -39,10 +39,10 @@ public class Catalogo {
      * @return el valor total del inventario
      */
     public BigDecimal totalInventario() {
+        // BigDecimal.ZERO es el valor inicial: con el catálogo vacío, el resultado es cero
         return productos.stream()
-        .map(Producto::precioFinal)
-        .reduce(BigDecimal.ZERO, BigDecimal::add);
-        // throw new UnsupportedOperationException("Por implementar en la práctica autónoma");
+                .map(Producto::precioFinal)
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
     }
 
     /**
@@ -54,10 +54,9 @@ public class Catalogo {
      */
     public List<String> nombresEnviables() {
         return productos.stream()
-        .filter(p -> p instanceof Enviable)
-        .map(Producto::getNombre)
-        .toList();
-        // throw new UnsupportedOperationException("Por implementar en la práctica autónoma");
+                .filter(p -> p instanceof Enviable)
+                .map(Producto::getNombre)
+                .toList();
     }
 
     /**
@@ -69,9 +68,10 @@ public class Catalogo {
      * @return los productos más caros que el límite
      */
     public List<Producto> masCarosQue(BigDecimal limite) {
+        // Con BigDecimal no se usa '>': compareTo regresa negativo, 0 o positivo.
+        // "> 0" significa estrictamente mayor, así que el que cuesta justo el límite queda fuera.
         return productos.stream()
-        .filter(p -> p.precioFinal().compareTo(limite) > 0)
-        .toList();
-        // // throw new UnsupportedOperationException("Por implementar en la práctica autónoma");
+                .filter(p -> p.precioFinal().compareTo(limite) > 0)
+                .toList();
     }
 }

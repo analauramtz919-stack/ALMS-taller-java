@@ -64,24 +64,34 @@ public abstract class Producto {
      */
     public abstract BigDecimal precioFinal();
 
+    /**
+     * Dos productos son iguales si tienen el mismo {@code sku}, aunque cambie el nombre o el precio.
+     */
     @Override
-    public boolean equals(Object obj) {
-        if(obj instanceof Producto) {
-            Producto other = (Producto) obj;
-            return this.sku.equals(other.sku);
-        }else{
+    public boolean equals(Object o) {
+        // instanceof con pattern matching: comprueba el tipo y, si coincide, lo convierte.
+        // Con o == null da false, así que también cubre ese caso.
+        if (!(o instanceof Producto otro)) {
             return false;
         }
-        
+        return sku.equals(otro.sku);
     }
+
+    /**
+     * Usa el mismo campo que {@link #equals(Object)}: si dos productos son iguales,
+     * deben tener el mismo hashCode (si no, fallan en un HashSet o un HashMap).
+     */
     @Override
     public int hashCode() {
         return sku.hashCode();
     }
 
-    @Override 
+    /**
+     * @return texto legible, por ejemplo {@code ProductoDigital[sku=DIG-001, nombre=Curso de Java]}
+     */
+    @Override
     public String toString() {
-        return "Producto{" + "sku='" + sku + '\'' +
-                ", nombre='" + nombre;
+        // getClass() regresa la clase real del objeto (polimorfismo), no Producto
+        return getClass().getSimpleName() + "[sku=" + sku + ", nombre=" + nombre + "]";
     }
 }
