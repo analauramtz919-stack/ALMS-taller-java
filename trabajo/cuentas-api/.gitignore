@@ -1,3 +1,12 @@
+<<<<<<< HEAD
+target/
+*.class
+.idea/
+*.iml
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+=======
 HELP.md
 target/
 .mvn/wrapper/maven-wrapper.jar
@@ -31,3 +40,4 @@ build/
 
 ### VS Code ###
 .vscode/
+>>>>>>> df9f912 (Material base m05)
