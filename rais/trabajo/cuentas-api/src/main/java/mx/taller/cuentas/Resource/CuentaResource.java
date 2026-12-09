@@ -1,0 +1,31 @@
+package mx.taller.cuentas.Resource;
+
+import java.util.List;
+
+import jakarta.ws.rs.Consumes;
+import jakarta.ws.rs.GET;
+import jakarta.ws.rs.Path;
+import jakarta.ws.rs.Produces;
+import jakarta.ws.rs.core.MediaType;
+import org.springframework.stereotype.Component;
+
+import mx.taller.cuentas.model.Cuenta;
+import mx.taller.cuentas.service.CuentaService;
+
+@Component
+@Path("/cuentas")
+@Produces(MediaType.APPLICATION_JSON)
+@Consumes(MediaType.APPLICATION_JSON)
+public class CuentaResource {
+
+    private final CuentaService cuentaService;
+
+    public CuentaResource(CuentaService cuentaService) {
+        this.cuentaService = cuentaService;
+    }
+
+    @GET
+    public List<Cuenta> listar() {
+        return cuentaService.listar();
+    }
+}
