@@ -5,8 +5,11 @@ import java.util.List;
 import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.Path;
+import jakarta.ws.rs.PathParam;
 import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.MediaType;
+import jakarta.ws.rs.core.Response;
+
 import org.springframework.stereotype.Component;
 
 import mx.taller.cuentas.model.Cuenta;
@@ -27,5 +30,11 @@ public class CuentaResource {
     @GET
     public List<Cuenta> listar() {
         return cuentaService.listar();
+    }
+
+     @GET
+    @Path("/{id}")
+    public Response consultar(@PathParam("id") Long id) {
+        return Response.ok(cuentaService.consultar(id)).build();
     }
 }

@@ -111,6 +111,7 @@ Sin ayuda directa del instructor: tu pareja decide qué sigue y lo dice en voz a
 
 - **`PUT /cuentas/{id}`:** método `actualizarTitular` con `@PUT`, el id y un `CuentaRequestDto` (solo usa su titular); responde 200 con la cuenta. Commit: `PUT /cuentas/{id} con 400 y 404`.  
 - **`DELETE /cuentas/{id}`:** método `cerrar` con `@DELETE` y el id; responde **204** con `Response.noContent()`. Commit: `DELETE /cuentas/{id} con 404 y 409`.
+commit 4 ***
 
 No necesitas mappers nuevos: los dos que tienes ya traducen todas las excepciones del servicio.
 
