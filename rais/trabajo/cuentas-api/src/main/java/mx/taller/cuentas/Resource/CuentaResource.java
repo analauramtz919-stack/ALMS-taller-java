@@ -4,10 +4,12 @@ import java.net.URI;
 import java.util.List;
 
 import jakarta.ws.rs.Consumes;
+import jakarta.ws.rs.DELETE;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.POST;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.PathParam;
+import jakarta.ws.rs.PUT;
 import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
@@ -47,5 +49,18 @@ public class CuentaResource {
         return Response.created(URI.create("/cuentas/" + cuenta.getId()))
                 .entity(cuenta)
                 .build();
+    }
+
+     @PUT
+    @Path("/{id}")
+    public Response actualizarTitular(@PathParam("id") Long id, CuentaRequestDto dto) {
+        return Response.ok(cuentaService.actualizarTitular(id, dto.getTitular())).build();
+    }
+
+    @DELETE
+    @Path("/{id}")
+    public Response cerrar(@PathParam("id") Long id) {
+        cuentaService.cerrar(id);
+        return Response.noContent().build();
     }
 }

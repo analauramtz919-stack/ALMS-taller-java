@@ -88,7 +88,7 @@ En Postman, para `POST` y `PUT`: pestaña **Body** → **raw** → **JSON** (no 
 - `exception/mapper/RecursoNoEncontradoExceptionMapper`: `@Provider`, implementa `ExceptionMapper<RecursoNoEncontradoException>`; responde **404** (`Response.Status.NOT_FOUND`), tipo JSON, con un `ErrorDto` de código `NO_ENCONTRADO` y el mensaje de la excepción. **Regístralo.**  
 - Commit: `GET /cuentas/{id} con 404`.
 
-**Paso 3 · `POST /cuentas` y el 400\.**
+**Paso 3 · `POST /cuentas` y el 400\.**Ana
 
 - Método `abrir` con `@POST`; recibe un `CuentaRequestDto` (el parámetro sin anotación es el cuerpo) y llama al servicio con su titular y su saldo inicial.  
 - Responde **201** con `Response.created(...)`: la URI se arma con `URI.create` y `/cuentas/` más el `id` de la cuenta nueva; la cuenta va como `entity`.  
@@ -96,7 +96,8 @@ En Postman, para `POST` y `PUT`: pestaña **Body** → **raw** → **JSON** (no 
 - `exception/mapper/ReglaNegocioExceptionMapper`: implementa `ExceptionMapper<ReglaNegocioException>`; responde **400** si la excepción es un `DatoInvalidoException` (usa `instanceof`) y **409** en cualquier otro caso; el código del `ErrorDto` es `ErrorDto.codigoDe(ex)`. **Regístralo.**  
 - Commit: `POST /cuentas con 201 y 400`.
 
-| Petición en Postman | Envía | Debe responder |
+| Petición en Postman | Envía | Debe responder 
+|
 | :---- | :---- | :---- |
 | `01 Listar cuentas` | `GET {{baseUrl}}/cuentas` | 200 y un arreglo (vacío al arrancar) |
 | `02 Abrir cuenta con saldo` | `POST {{baseUrl}}/cuentas` con `{ "titular": "Ana López", "saldoInicial": 100.00 }` | 201, cabecera `Location: http://localhost:8081/cuentas/1` y la cuenta |
