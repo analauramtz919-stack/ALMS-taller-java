@@ -1,0 +1,32 @@
+info:
+  name: 14 Abrir con contraseña incorrecta
+  type: http
+  seq: 14
+
+http:
+  method: POST
+  url: "{{baseUrl}}/cuentas"
+  body:
+    type: json
+    data: |-
+      {
+        "titular": "Carla Díaz",
+        "saldoInicial": 10
+      }
+  auth:
+    type: basic
+    username: taller
+    password: otraaa
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "401"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
