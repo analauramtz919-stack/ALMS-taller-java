@@ -1,0 +1,27 @@
+info:
+  name: 09 Actualizar cuenta inexistente
+  type: http
+  seq: 9
+
+http:
+  method: PUT
+  url: "{{baseUrl}}/cuentas/99"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "titular": "Ana María López"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: 'Espera: 404 y { "codigo": "NO_ENCONTRADO", ... }'

@@ -1,0 +1,18 @@
+info:
+  name: 06 Consultar cuenta inexistente
+  type: http
+  seq: 6
+
+http:
+  method: GET
+  url: "{{baseUrl}}/cuentas/99"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: 'Espera: 404 y { "codigo": "NO_ENCONTRADO", ... }'

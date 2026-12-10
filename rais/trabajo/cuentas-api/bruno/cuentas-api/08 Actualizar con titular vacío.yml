@@ -1,0 +1,27 @@
+info:
+  name: 08 Actualizar con titular vacío
+  type: http
+  seq: 8
+
+http:
+  method: PUT
+  url: "{{baseUrl}}/cuentas/1"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "titular": "  "
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: 'Espera: 400 y { "codigo": "DATO_INVALIDO", ... }'

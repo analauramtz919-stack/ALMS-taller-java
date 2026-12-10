@@ -1,0 +1,18 @@
+info:
+  name: 01 Listar cuentas
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{baseUrl}}/cuentas"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: "Espera: 200 y un arreglo JSON (vacío al arrancar)"

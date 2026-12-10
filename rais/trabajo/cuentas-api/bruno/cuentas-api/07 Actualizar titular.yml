@@ -1,0 +1,27 @@
+info:
+  name: 07 Actualizar titular
+  type: http
+  seq: 7
+
+http:
+  method: PUT
+  url: "{{baseUrl}}/cuentas/1"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "titular": "Ana María López"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: "Espera: 200 y la cuenta con el titular nuevo"

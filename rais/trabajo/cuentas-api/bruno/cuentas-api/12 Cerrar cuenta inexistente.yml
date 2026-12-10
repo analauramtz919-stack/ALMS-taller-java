@@ -1,0 +1,18 @@
+info:
+  name: 12 Cerrar cuenta inexistente
+  type: http
+  seq: 12
+
+http:
+  method: DELETE
+  url: "{{baseUrl}}/cuentas/99"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: 'Espera: 404 y { "codigo": "NO_ENCONTRADO", ... }'
