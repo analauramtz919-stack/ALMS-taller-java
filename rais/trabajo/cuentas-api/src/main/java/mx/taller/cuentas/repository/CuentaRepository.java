@@ -3,19 +3,17 @@ package mx.taller.cuentas.repository;
 import java.util.List;
 import java.util.Optional;
 
+import org.springframework.data.jpa.repository.JpaRepository;
+
 import mx.taller.cuentas.model.Cuenta;
 
 /**
- * Material base del módulo 6. Las cuatro firmas son las mismas que tendrá
- * JpaRepository en el módulo 9: así las pruebas del servicio no cambian.
+ * Desde el módulo 9, Spring Data crea la implementación. Los métodos save, findById,
+ * findAll y deleteById ya vienen en JpaRepository; aquí solo se agrega lo propio.
  */
-public interface CuentaRepository {
+public interface CuentaRepository extends JpaRepository<Cuenta, Long> {
 
-    Cuenta save(Cuenta cuenta);
+    Optional<Cuenta> findByNumero(String numero);
 
-    Optional<Cuenta> findById(Long id);
-
-    List<Cuenta> findAll();
-
-    void deleteById(Long id);
+    List<Cuenta> findByTitularContainingIgnoreCase(String texto);
 }

@@ -2,7 +2,17 @@ package mx.taller.cuentas.model;
 
 import java.math.BigDecimal;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import lombok.AccessLevel;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import mx.taller.cuentas.enums.EstatusCuenta;
 import mx.taller.cuentas.exception.CuentaBloqueadaException;
 import mx.taller.cuentas.exception.DatoInvalidoException;
@@ -10,13 +20,25 @@ import mx.taller.cuentas.exception.MontoInvalidoException;
 import mx.taller.cuentas.exception.SaldoInsuficienteException;
 import mx.taller.cuentas.util.MontoUtil;
 
+@Entity
+@Table(name = "cuentas")
 @Getter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Cuenta {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @Column(unique = true)
     private String numero;
+
     private String titular;
+
+    @Column(precision = 15, scale = 2)
     private BigDecimal saldo;
+
+    @Enumerated(EnumType.STRING)
     private EstatusCuenta estatus;
 
     public Cuenta(String numero, String titular, BigDecimal saldoInicial) {
@@ -30,7 +52,7 @@ public class Cuenta {
         this.estatus = EstatusCuenta.ACTIVA;
     }
 
-    /** Lo asigna la capa de persistencia al guardar (el repositorio, desde el módulo 6); vale null hasta entonces. */
+    /** Lo asigna la base de datos al guardar (desde el módulo 9); vale null hasta entonces. Los tests del servicio lo usan para preparar datos. */
     public void setId(Long id) {
         this.id = id;
     }
