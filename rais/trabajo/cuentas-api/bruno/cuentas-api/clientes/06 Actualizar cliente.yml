@@ -1,0 +1,32 @@
+info:
+  name: 06 Actualizar cliente
+  type: http
+  seq: 6
+
+http:
+  method: PUT
+  url: "{{baseUrl}}/clientes/1"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "nombre": "Ana María López",
+        "correo": "ana@example.com",
+        "saldo": 200.00
+      }
+  auth:
+    type: basic
+    username: taller
+    password: taller123
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: "Espera: 200 y el cliente actualizado; envía antes 02 Crear cliente"

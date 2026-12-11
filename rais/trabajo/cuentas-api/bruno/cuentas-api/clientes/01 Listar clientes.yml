@@ -1,0 +1,21 @@
+info:
+  name: 01 Listar clientes
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{baseUrl}}/clientes"
+  auth:
+    type: basic
+    username: taller
+    password: taller123
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: "Espera: 200 y un arreglo JSON con los clientes"

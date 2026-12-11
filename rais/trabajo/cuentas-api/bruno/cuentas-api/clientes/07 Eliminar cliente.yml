@@ -1,0 +1,21 @@
+info:
+  name: 07 Eliminar cliente
+  type: http
+  seq: 7
+
+http:
+  method: DELETE
+  url: "{{baseUrl}}/clientes/1"
+  auth:
+    type: basic
+    username: taller
+    password: taller123
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: "Espera: 204 sin cuerpo; la operación desactiva el cliente"
